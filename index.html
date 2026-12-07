@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17122b">
+  <title>Playroom</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <a href="#/" class="back" aria-label="Volver al inicio">‹ Playroom</a>
+    <h1 id="topbar-title"></h1>
+    <span class="topbar-spacer"></span>
+  </header>
+
+  <main>
+    <!-- ============ INICIO ============ -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <p class="hero-kicker">Playroom</p>
+        <h1>¿A qué jugamos hoy?</h1>
+      </div>
+      <div class="game-grid">
+        <a class="game-card card-truco" href="#/truco">
+          <span class="game-icon">🃏</span>
+          <span class="game-name">Truco</span>
+          <span class="game-desc">Partido contra la máquina, anotador y reglas.</span>
+        </a>
+        <a class="game-card card-24" href="#/24">
+          <span class="game-icon">24</span>
+          <span class="game-name">Juego del 24</span>
+          <span class="game-desc">Practicá con cartas al azar o resolvé las que te salieron.</span>
+        </a>
+        <a class="game-card card-tateti" href="#/tateti">
+          <span class="game-icon">✕◯</span>
+          <span class="game-name">Tatetí</span>
+          <span class="game-desc">De a dos o contra la máquina.</span>
+        </a>
+        <a class="game-card card-chinchon" href="#/chinchon">
+          <span class="game-icon">🎴</span>
+          <span class="game-name">Chinchón</span>
+          <span class="game-desc">Partida contra la máquina, anotador y reglas.</span>
+        </a>
+        <div class="game-card card-soon" aria-hidden="true">
+          <span class="game-icon">＋</span>
+          <span class="game-name">Más juegos</span>
+          <span class="game-desc">Próximamente.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUCO ============ -->
+    <section id="view-truco" class="view" hidden>
+      <div class="segmented" id="truco-goal" role="group" aria-label="Puntos de la partida">
+        <button type="button" data-goal="15">A 15</button>
+        <button type="button" data-goal="30">A 30</button>
+      </div>
+
+      <div class="truco-board">
+        <div class="team" data-team="0">
+          <input class="team-name" maxlength="14" aria-label="Nombre del equipo 1">
+          <div class="matches"></div>
+          <div class="team-score"><span class="pts">0</span><span class="phase"></span></div>
+          <div class="team-buttons">
+            <button type="button" class="btn btn-minus" data-add="-1" aria-label="Restar un punto">−</button>
+            <button type="button" class="btn btn-plus" data-add="1" aria-label="Sumar un punto">+1</button>
+          </div>
+          <div class="team-quick">
+            <button type="button" class="btn btn-ghost" data-add="2">+2</button>
+            <button type="button" class="btn btn-ghost" data-add="3">+3</button>
+            <button type="button" class="btn btn-ghost" data-add="4">+4</button>
+          </div>
+        </div>
+        <div class="team" data-team="1">
+          <input class="team-name" maxlength="14" aria-label="Nombre del equipo 2">
+          <div class="matches"></div>
+          <div class="team-score"><span class="pts">0</span><span class="phase"></span></div>
+          <div class="team-buttons">
+            <button type="button" class="btn btn-minus" data-add="-1" aria-label="Restar un punto">−</button>
+            <button type="button" class="btn btn-plus" data-add="1" aria-label="Sumar un punto">+1</button>
+          </div>
+          <div class="team-quick">
+            <button type="button" class="btn btn-ghost" data-add="2">+2</button>
+            <button type="button" class="btn btn-ghost" data-add="3">+3</button>
+            <button type="button" class="btn btn-ghost" data-add="4">+4</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="banner" id="truco-banner" hidden></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="truco-undo">Deshacer</button>
+        <button type="button" class="btn btn-ghost" id="truco-new">Nueva partida</button>
+      </div>
+    </section>
+
+    <!-- ============ 24 ============ -->
+    <section id="view-24" class="view" hidden>
+      <div class="segmented" id="g24-tabs" role="group" aria-label="Modo">
+        <button type="button" data-tab="practice">Practicar</button>
+        <button type="button" data-tab="solve">Resolver</button>
+      </div>
+
+      <div id="g24-practice">
+        <div class="g24-meta">
+          <label>Cartas hasta
+            <select id="g24-max">
+              <option value="10">10</option>
+              <option value="12" selected>12</option>
+            </select>
+          </label>
+          <span>Racha: <strong id="g24-streak">0</strong></span>
+        </div>
+        <p class="hint">Tocá una carta, una operación y otra carta. Usá las cuatro para llegar a 24.</p>
+        <div class="g24-cards" id="g24-cards"></div>
+        <div class="g24-ops" id="g24-ops">
+          <button type="button" class="btn op" data-op="+">+</button>
+          <button type="button" class="btn op" data-op="-">−</button>
+          <button type="button" class="btn op" data-op="*">×</button>
+          <button type="button" class="btn op" data-op="/">÷</button>
+        </div>
+        <p class="banner" id="g24-msg" hidden></p>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="g24-undo">Deshacer</button>
+          <button type="button" class="btn btn-ghost" id="g24-reset">Reiniciar</button>
+          <button type="button" class="btn btn-ghost" id="g24-reveal">Ver solución</button>
+          <button type="button" class="btn btn-primary" id="g24-next">Otra mano</button>
+        </div>
+      </div>
+
+      <div id="g24-solve" hidden>
+        <p class="hint">Cargá las cuatro cartas que salieron (del 1 al 12: sota 10, caballo 11, rey 12).</p>
+        <form id="g24-form" class="g24-inputs">
+          <input type="number" inputmode="numeric" min="1" max="12" required aria-label="Carta 1">
+          <input type="number" inputmode="numeric" min="1" max="12" required aria-label="Carta 2">
+          <input type="number" inputmode="numeric" min="1" max="12" required aria-label="Carta 3">
+          <input type="number" inputmode="numeric" min="1" max="12" required aria-label="Carta 4">
+          <button type="submit" class="btn btn-primary">Resolver</button>
+        </form>
+        <div id="g24-results"></div>
+      </div>
+    </section>
+
+    <!-- ============ TATETÍ ============ -->
+    <section id="view-tateti" class="view" hidden>
+      <div class="segmented" id="ttt-mode" role="group" aria-label="Modo de juego">
+        <button type="button" data-mode="2p">2 jugadores</button>
+        <button type="button" data-mode="easy">Máquina fácil</button>
+        <button type="button" data-mode="hard">Máquina difícil</button>
+      </div>
+      <div class="ttt-score">
+        <div><span class="mark-x">✕</span><strong id="ttt-sx">0</strong></div>
+        <div><span>Empates</span><strong id="ttt-sd">0</strong></div>
+        <div><span class="mark-o">◯</span><strong id="ttt-so">0</strong></div>
+      </div>
+      <p class="banner" id="ttt-status"></p>
+      <div class="ttt-board" id="ttt-board"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="ttt-again">Otra ronda</button>
+        <button type="button" class="btn btn-ghost" id="ttt-zero">Reiniciar marcador</button>
+      </div>
+    </section>
+
+    <!-- ============ CHINCHÓN (JUEGO) ============ -->
+    <section id="view-chinchon" class="view" hidden>
+      <div class="ch-scores">
+        <div><span>Vos</span><strong id="ch-score-you">0</strong></div>
+        <div><span>Máquina</span><strong id="ch-score-cpu">0</strong></div>
+      </div>
+
+      <div class="ch-cpu" id="ch-cpu" aria-label="Cartas de la máquina"></div>
+
+      <div class="ch-table">
+        <div class="ch-stack">
+          <button type="button" class="carta dorso" id="ch-deck" aria-label="Levantar del mazo"><span id="ch-deck-count"></span></button>
+          <span>Mazo</span>
+        </div>
+        <div class="ch-stack">
+          <div id="ch-pile-slot"></div>
+          <span>Pozo</span>
+        </div>
+      </div>
+
+      <p class="banner" id="ch-status"></p>
+      <p class="hint ch-loose" id="ch-loose"></p>
+      <div class="ch-hand" id="ch-hand"></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="ch-discard">Tirar</button>
+        <button type="button" class="btn btn-cut" id="ch-cut">Cortar</button>
+        <button type="button" class="btn btn-primary" id="ch-next" hidden>Siguiente mano</button>
+        <button type="button" class="btn btn-ghost" id="ch-new">Reiniciar partida</button>
+      </div>
+    </section>
+
+    <!-- ============ MENÚS ============ -->
+    <section id="view-truco-menu" class="view" hidden>
+      <div class="menu">
+        <a class="menu-item" href="#/truco/jugar"><span class="menu-icon">🤖</span><span><strong>Partido contra la máquina</strong><small>Con envido, truco, retruco y vale cuatro.</small></span></a>
+        <a class="menu-item" href="#/truco/anotador"><span class="menu-icon">📝</span><span><strong>Anotador</strong><small>Fósforos, malas y buenas. A 15 o a 30.</small></span></a>
+        <a class="menu-item" href="#/truco/reglas"><span class="menu-icon">📖</span><span><strong>Reglas</strong><small>Valor de las cartas, envido y truco.</small></span></a>
+      </div>
+    </section>
+
+    <section id="view-chinchon-menu" class="view" hidden>
+      <div class="menu">
+        <a class="menu-item" href="#/chinchon/jugar"><span class="menu-icon">🤖</span><span><strong>Partida contra la máquina</strong><small>Siete cartas, cortá con 5 o menos.</small></span></a>
+        <a class="menu-item" href="#/chinchon/anotador"><span class="menu-icon">📝</span><span><strong>Anotador</strong><small>De 2 a 8 jugadores. Afuera el que se pasa de 100.</small></span></a>
+        <a class="menu-item" href="#/chinchon/reglas"><span class="menu-icon">📖</span><span><strong>Reglas</strong><small>Juegos, corte y puntaje.</small></span></a>
+      </div>
+    </section>
+
+    <!-- ============ REGLAS ============ -->
+    <section id="view-chinchon-reglas" class="view rules-page" hidden>
+      <h2>El objetivo</h2>
+      <p>Sumar la menor cantidad de puntos posible. Queda afuera el que se pasa de 100.</p>
+      <h2>La mano</h2>
+      <ul>
+        <li>Se juega con baraja española de 48 cartas y se reparten 7 a cada jugador.</li>
+        <li>En tu turno levantás una carta (del mazo o del pozo) y después tirás una.</li>
+        <li>No podés tirar la misma carta que recién levantaste del pozo.</li>
+      </ul>
+      <h2>Los juegos</h2>
+      <ul>
+        <li><strong>Pierna:</strong> 3 o 4 cartas del mismo número.</li>
+        <li><strong>Escalera:</strong> 3 o más cartas seguidas del mismo palo.</li>
+        <li>En la partida contra la máquina, los juegos armados se marcan con una línea de color.</li>
+      </ul>
+      <h2>Cortar</h2>
+      <ul>
+        <li>Podés cortar cuando, después de tirar, tus cartas sueltas suman 5 o menos.</li>
+        <li>Cada jugador suma el valor de sus cartas sueltas (la sota vale 10, el caballo 11 y el rey 12).</li>
+        <li>Si cortás sin ninguna carta suelta, restás 10 puntos.</li>
+        <li><strong>Chinchón:</strong> escalera de 7 cartas del mismo palo. Gana la partida en el acto.</li>
+      </ul>
+      <p class="note">En esta versión no hay comodines y no se pueden acomodar cartas sueltas en los juegos del que cortó.</p>
+    </section>
+
+    <section id="view-truco-reglas" class="view rules-page" hidden>
+      <h2>El objetivo</h2>
+      <p>Llegar primero a 15 o a 30 puntos (15 malas y 15 buenas). Se juega con 40 cartas: la baraja española sin ochos ni nueves.</p>
+      <h2>Valor de las cartas</h2>
+      <p>De la más fuerte a la más débil:</p>
+      <ol>
+        <li>1 de espadas (el macho)</li>
+        <li>1 de bastos</li>
+        <li>7 de espadas</li>
+        <li>7 de oros</li>
+        <li>Los 3</li>
+        <li>Los 2</li>
+        <li>1 de copas y 1 de oros</li>
+        <li>Los 12, después los 11 y los 10</li>
+        <li>7 de copas y 7 de bastos</li>
+        <li>Los 6, los 5 y los 4</li>
+      </ol>
+      <h2>La mano</h2>
+      <ul>
+        <li>Cada uno recibe 3 cartas y se juegan hasta 3 bazas. Gana la mano el que gana dos.</li>
+        <li>El que gana una baza empieza la siguiente.</li>
+        <li>Si la primera baza es parda (empate), gana la mano el que gana la segunda. Si empatan una baza posterior, gana el que ganó la primera. Si son pardas las tres, gana el que es mano.</li>
+        <li>Sin truco cantado, la mano vale 1 punto.</li>
+      </ul>
+      <h2>El truco</h2>
+      <ul>
+        <li><strong>Truco:</strong> la mano vale 2. <strong>Retruco:</strong> 3. <strong>Vale cuatro:</strong> 4.</li>
+        <li>Si no se quiere, el que cantó se lleva lo que valía la mano hasta ese momento.</li>
+        <li>Solo puede subir la apuesta el que dijo "quiero" la última vez.</li>
+      </ul>
+      <h2>El envido</h2>
+      <ul>
+        <li>Se canta en la primera baza, antes de jugar tu primera carta. Si te cantan truco en la primera baza, podés contestar "el envido está primero".</li>
+        <li>Dos cartas del mismo palo suman sus valores más 20; las figuras valen 0. Sin dos del mismo palo, vale tu carta más alta.</li>
+        <li><strong>Envido:</strong> 2 puntos. <strong>Real envido:</strong> 3. Se pueden encadenar (envido + envido + real envido = 7).</li>
+        <li><strong>Falta envido:</strong> lo que le falta al que va ganando para terminar la partida.</li>
+        <li>Si no se quiere, el que cantó se lleva lo ya aceptado, o 1 punto si no había nada.</li>
+        <li>En caso de empate gana el que es mano.</li>
+      </ul>
+      <p class="note">En esta versión no se juega con flor.</p>
+    </section>
+
+    <!-- ============ TRUCO (JUEGO) ============ -->
+    <section id="view-truco-juego" class="view" hidden>
+      <div class="segmented" id="tj-goal" role="group" aria-label="Puntos de la partida">
+        <button type="button" data-goal="15">A 15</button>
+        <button type="button" data-goal="30">A 30</button>
+      </div>
+      <div class="ch-scores">
+        <div><span>Vos</span><strong id="tj-score-you">0</strong></div>
+        <div><span>Máquina</span><strong id="tj-score-cpu">0</strong></div>
+      </div>
+      <div class="tj-cpu" id="tj-cpu" aria-label="Cartas de la máquina"></div>
+      <p class="tj-bubble" id="tj-bubble" aria-live="polite"></p>
+      <div class="tj-table" id="tj-table"></div>
+      <p class="banner" id="tj-status" hidden></p>
+      <p class="hint" id="tj-hint"></p>
+      <div class="tj-hand" id="tj-hand"></div>
+      <div class="actions" id="tj-actions"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="tj-new">Reiniciar partida</button>
+      </div>
+    </section>
+
+    <!-- ============ CHINCHÓN (ANOTADOR) ============ -->
+    <section id="view-chinchon-anotador" class="view" hidden>
+      <div class="ca-top"><span class="ca-round" id="ca-round"></span><span>Afuera con más de 100</span></div>
+      <div class="ca-players" id="ca-players"></div>
+      <p class="banner" id="ca-banner" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="ca-save">Anotar mano</button>
+        <button type="button" class="btn btn-ghost" id="ca-undo">Deshacer</button>
+        <button type="button" class="btn btn-ghost" id="ca-new">Nueva partida</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/baraja.js"></script>
+  <script src="js/truco.js"></script>
+  <script src="js/juego24.js"></script>
+  <script src="js/tateti.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chinchon-anotador.js"></script>
+  <script src="js/chinchon.js"></script>
+  <script src="js/truco-juego.js"></script>
+</body>
+</html>
